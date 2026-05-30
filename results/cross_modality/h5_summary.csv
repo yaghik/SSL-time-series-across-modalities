@@ -1,0 +1,2 @@
+within_modality_mean,within_modality_std,across_modality_mean,across_modality_std,n_within_pairs,n_across_pairs,gap_supports_h5
+0.8095238095238096,0.09712418121129117,0.4333333333333334,0.2372843333962094,3,12,True

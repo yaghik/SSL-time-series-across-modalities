@@ -65,7 +65,6 @@ The five hypotheses and four ablations are described in detail in
 ├── train_ssl.py              # trains the four SSL encoders + TS2Vec for one dataset
 ├── train_minirocket.py       # MiniRocket baseline feature extraction + probing
 ├── thesis_utils.py           # shared helpers: data loading, probes, plotting, configs
-│                             #   (see note below)
 ├── h1.py                     # H1  missing-band robustness
 ├── h2.py                     # H2  low-label efficiency
 ├── h3.py                     # H3  embedding geometry
@@ -82,6 +81,15 @@ The five hypotheses and four ablations are described in detail in
 │   ├── train_ssl.slurm       # array job: train SSL encoders, 6 datasets
 │   ├── train_minirocket.slurm# array job: MiniRocket, 6 datasets x 3 seeds
 │   ├── run_h1.slurm ... run_h5.slurm
+├── thesis_results/           # pre-computed results (CSVs, plots, discussion markdown)
+│   ├── crowdsourced/         #   H1-H4 results for CrowdSourced (EEG)
+│   ├── stew/                 #   H1-H4 results for STEW (EEG)
+│   ├── opportunity/          #   H1-H4 results for Opportunity (HAR)
+│   ├── pamap2/               #   H1-H4 results for PAMAP2 (HAR)
+│   ├── tiselac/              #   H1-H4 results for Tiselac (Satellite)
+│   ├── timesen2crop/         #   H1-H4 results for TimeSen2Crop (Satellite)
+│   ├── cross_modality/       #   H5 cross-modality aggregation
+│   └── consolidated/         #   master tables merged across all datasets
 ├── requirements.txt
 ├── PREREGISTRATION.md
 └── README.md
@@ -170,14 +178,22 @@ python -u collect_results.py      # zip CSVs/markdown for hand-off
 
 H5 depends on H3 output, so run H1-H4 (and at least H3 for every dataset) before H5.
 
-## Outputs
+## Results
 
-- `Master_thesis/{dataset}/seed_{n}/...` trained encoders and per-method probe results
-- `minirocket/{dataset}/seed_{n}/...` MiniRocket features and probe results
-- `thesis_results/{dataset}/h*/...` per-hypothesis CSVs, plots, and discussion markdown
-- `thesis_results/consolidated/...` master tables across all datasets
+Pre-computed experiment results are included in `thesis_results/`. Each per-dataset
+folder is organised by hypothesis:
 
-These directories are listed in `.gitignore` and are not committed.
+| Subfolder | Contents |
+|-----------|----------|
+| `h1/` | band-drop degradation curves, per-band importance scores |
+| `h2/` | label-efficiency curves, low-label ratio and slope analysis |
+| `h3/` | geometry metrics: KNN-LR gap, silhouette, linear CKA, t-SNE plots |
+| `h4/` | time-drop degradation curves, time-segment importance |
+| `cross_modality/` | H5 Spearman rank correlation matrix, radar plots, practitioner table |
+| `consolidated/` | master CSV tables merged across all six datasets |
+
+Trained model checkpoints (`*.pt`) and raw embedding arrays (`*.npy`) are not
+included in the repository. To regenerate them, follow the "How to run" steps above.
 
 ## Attribution
 

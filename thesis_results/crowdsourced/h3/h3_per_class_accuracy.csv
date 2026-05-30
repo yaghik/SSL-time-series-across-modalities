@@ -1,0 +1,13 @@
+dataset,model,class,accuracy
+crowdsourced,SpectralOnly,0,0.7708674304418985
+crowdsourced,SpectralOnly,1,0.8109854604200323
+crowdsourced,TemporalOnly,0,0.7463175122749591
+crowdsourced,TemporalOnly,1,0.7948303715670436
+crowdsourced,SpecTemp-5A,0,0.7463175122749591
+crowdsourced,SpecTemp-5A,1,0.7932148626817448
+crowdsourced,JointCNN,0,0.8134206219312602
+crowdsourced,JointCNN,1,0.8529886914378029
+crowdsourced,TS2Vec,0,0.8101472995090017
+crowdsourced,TS2Vec,1,0.802907915993538
+crowdsourced,MiniRocket,0,1.0
+crowdsourced,MiniRocket,1,0.9951534733441034
